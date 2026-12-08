@@ -1,0 +1,36 @@
+# Nome que aparece na aba Actions e no check do PR
+name: CI
+
+# GATILHO: quando o workflow roda
+on:
+  # Todo push direto nessas branches (na prática, os merges de PR)
+  push:
+    branches: [develop, main]
+  # Todo PR que aponta pra essas branches
+  pull_request:
+    branches: [develop, main]
+
+jobs:
+  # Nome do job. O check do PR vai aparecer como "CI / build"
+  build:
+    # Máquina nova e limpa a cada execução
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Baixa o código do repositório (a máquina nasce vazia)
+      - name: Checkout do código
+        uses: actions/checkout@v7
+
+      # 2. Instala o Java 21, a mesma distribuição do seu PC,
+      #    e liga o cache do .m2 (montado a partir dos pom.xml)
+      - name: Configura Java 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      # 3. O mesmo comando que você roda no PC.
+      #    O -B (batch mode) deixa o log limpo, sem barras de progresso de download
+      - name: Build e testes
+        run: mvn -B clean verify
