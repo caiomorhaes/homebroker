@@ -56,11 +56,58 @@ O andamento de cada fase fica nas [issues](../../issues) e nos [milestones](../.
 
 ## Status
 
-🚧 Fase 1, configuração do ambiente e estrutura do projeto.
+🚧 Fase 1, ambiente local e estrutura do projeto.
 
 ## Como rodar
 
-Em construção. As instruções entram junto com o ambiente Docker Compose.
+### Pré-requisitos
+
+- Java 21
+- Maven 3.9 ou superior
+- Docker Desktop rodando
+
+### Ambiente local (PostgreSQL e Kafka)
+
+1. Crie o arquivo `.env` a partir do exemplo e escolha uma senha para o banco:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   O `.env` é obrigatório. Sem ele, o `docker compose` não sobe nenhum container e mostra quais variáveis estão faltando.
+
+2. Suba os serviços:
+
+   ```bash
+   docker compose up -d
+   ```
+
+3. Aguarde alguns segundos e confira se os dois aparecem como `healthy`:
+
+   ```bash
+   docker compose ps
+   ```
+
+| Serviço | Endereço no seu computador |
+|---|---|
+| PostgreSQL | `localhost:5432` |
+| Kafka | `localhost:9094` |
+
+### Parar o ambiente
+
+```bash
+docker compose down
+```
+
+Os containers são removidos, mas os dados do banco continuam guardados no volume.
+
+> ⚠️ `docker compose down -v` também apaga o volume, ou seja, **todos os dados do banco**. Use apenas quando quiser começar do zero, por exemplo para trocar a senha do banco, que só é aplicada na primeira inicialização.
+
+### Build do projeto
+
+```bash
+mvn clean verify
+```
 
 ## Como contribuir
 
